@@ -1,0 +1,314 @@
+.activity-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  overflow: hidden;
+  min-height: 390px;
+  border: 1px solid #dce9dc;
+  border-radius: 28px;
+  background: #fff;
+  color: #173d2d;
+}
+
+.activity-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.activity-stage {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-width: 0;
+  min-height: 280px;
+  padding: clamp(18px, 4vw, 48px);
+  background: radial-gradient(circle at center, #f7fff1 0%, #e4f5ea 75%);
+}
+
+.activity-stage--speech {
+  background: radial-gradient(circle at center, #fffef6 0%, #fff1c8 85%);
+}
+
+.activity-stage--fingers {
+  background: radial-gradient(circle at center, #fffbff 0%, #f0e7fa 85%);
+}
+
+.activity-stage--cognition {
+  background: radial-gradient(circle at center, #f9fdff 0%, #e2f4fa 85%);
+}
+
+.activity-stage--logic {
+  background: radial-gradient(circle at center, #fffcfa 0%, #fbeadf 85%);
+}
+
+.activity-stage--finish {
+  background: radial-gradient(circle at center, #fffdf2 0%, #ffefbd 85%);
+}
+
+.activity-guide {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  padding: clamp(24px, 4vw, 46px);
+}
+
+.activity-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 3px 12px;
+  border-radius: 100px;
+  background: #e4f5ea;
+  color: #18583b;
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.activity-heading {
+  margin: 14px 0 8px;
+  color: #173d2d;
+  font-size: clamp(1.55rem, 3.5vw, 2.5rem);
+  line-height: 1.12;
+}
+
+.activity-instructions {
+  margin: 0;
+  color: #345a4b;
+  font-size: clamp(1.03rem, 2vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.activity-feedback {
+  margin: 14px 0 0;
+  color: #18583b;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.activity-feedback:empty {
+  margin: 0;
+}
+
+.activity-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 21px;
+}
+
+.activity-button {
+  min-height: 50px;
+  padding: 10px 18px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: #19734b;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color .15s ease, transform .15s ease;
+}
+
+.activity-button--secondary {
+  border-color: #d4eadb;
+  background: #f4fbf5;
+  color: #18583b;
+}
+
+.activity-button:hover {
+  background: #12593a;
+}
+
+.activity-button--secondary:hover {
+  background: #e1f4e7;
+}
+
+.activity-button:active,
+.activity-choice:active {
+  transform: translateY(2px);
+}
+
+.activity-button:focus-visible,
+.activity-choice:focus-visible,
+.activity-heading:focus-visible {
+  outline: 3px solid #164a9f;
+  outline-offset: 4px;
+}
+
+.activity-picture {
+  display: block;
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: clamp(4.6rem, 12vw, 8rem);
+  line-height: 1.1;
+}
+
+.activity-word {
+  display: grid;
+  justify-items: center;
+  gap: 15px;
+}
+
+.activity-word strong {
+  font-size: clamp(1.6rem, 5vw, 2.7rem);
+}
+
+.activity-gestures {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 18px);
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: clamp(3.1rem, 8vw, 5.75rem);
+  line-height: 1;
+}
+
+.activity-gesture-arrow {
+  color: #725599;
+  font: 800 clamp(1.45rem, 3vw, 2.3rem)/1 sans-serif;
+}
+
+.activity-pattern,
+.activity-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(5px, 1.3vw, 11px);
+}
+
+.activity-pattern-tile {
+  display: grid;
+  place-items: center;
+  width: clamp(33px, 5vw, 56px);
+  aspect-ratio: 1;
+  border: 1px solid #f0d9c9;
+  border-radius: 12px;
+  background: #fff9f5;
+}
+
+.activity-pattern-tile .activity-picture {
+  font-size: clamp(1.12rem, 3vw, 1.65rem);
+}
+
+.activity-pattern-blank {
+  border: 2px dashed #a97555;
+  color: #6c4a34;
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  font-weight: 900;
+}
+
+.activity-choice {
+  display: grid;
+  place-items: center;
+  width: clamp(62px, 10vw, 104px);
+  min-height: 62px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid #dbeae2;
+  border-radius: 18px;
+  background: #fff;
+  color: #173d2d;
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: clamp(1.85rem, 5vw, 3.2rem);
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
+}
+
+.activity-choice:hover {
+  border-color: #55927a;
+}
+
+.activity-choice.correct {
+  border-color: #19734b;
+  background: #d9f5e5;
+}
+
+.activity-choice.try-again {
+  border-color: #b67342;
+  background: #fff3e4;
+}
+
+.activity-choice[aria-disabled='true'] {
+  cursor: default;
+}
+
+.activity-breath {
+  position: relative;
+  display: grid;
+  width: clamp(135px, 25vw, 198px);
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.activity-breath-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #80c7a4;
+  border-radius: 50%;
+  background: #c9eed6;
+  box-shadow: 0 0 0 12px #d9f3df;
+  transform: scale(.8);
+}
+
+.activity-breath span {
+  position: relative;
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: clamp(4rem, 10vw, 6rem);
+  line-height: 1;
+}
+
+.activity-breath--in .activity-breath-ring {
+  animation: activity-inhale var(--inhale) ease-out both;
+}
+
+.activity-breath--out .activity-breath-ring {
+  animation: activity-exhale var(--exhale) ease-out both;
+}
+
+@keyframes activity-inhale {
+  from { transform: scale(.8); }
+  to { transform: scale(1.1); }
+}
+
+@keyframes activity-exhale {
+  from { transform: scale(1.1); }
+  to { transform: scale(.8); }
+}
+
+@media (max-width: 700px) {
+  .activity-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .activity-stage {
+    grid-row: 2;
+    min-height: 215px;
+  }
+
+  .activity-guide {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-breath-ring,
+  .activity-button,
+  .activity-choice {
+    animation: none !important;
+    transition: none;
+  }
+
+  .activity-breath--in .activity-breath-ring {
+    transform: scale(1.1);
+  }
+}

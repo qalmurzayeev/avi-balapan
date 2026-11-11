@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf7">
+  <meta name="description" content="Авимен бірге қазақша ойна, артикуляциялық жаттығулар жаса және жұлдызша жина.">
+  <title>Ави әлемі — балаларға арналған дамытушы ойындар</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/avi.svg">
+  <link rel="preload" href="./assets/nunito.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./character.css">
+  <link rel="stylesheet" href="./activities.css">
+</head>
+<body>
+  <a class="skip" href="#main">Негізгі мазмұнға өту</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand">
+        <img src="./assets/avi.svg" alt="" width="43" height="43">
+        <span>Ави <span class="brand-accent">әлемі</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Негізгі мәзір">
+        <a href="#home" data-nav="home">Басты бет</a>
+        <a href="#sections" data-nav="sections">Бөлімдер</a>
+        <a href="#awards" data-nav="awards">Жетістіктер</a>
+      </nav>
+      <div class="header-actions" id="header-actions"></div>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1"></main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a href="#home" class="brand footer-brand">
+        <img src="./assets/avi.svg" alt="" width="32" height="32">
+        <span>Ави <span class="brand-accent">әлемі</span></span>
+      </a>
+      <a href="#sections">Барлық бөлімдер</a>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>Ойындарды ашу үшін браузерде JavaScript қосыңыз.</noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

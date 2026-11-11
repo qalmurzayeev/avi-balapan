@@ -1,0 +1,133 @@
+.avi-character {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.avi-character .avi-pose[hidden] {
+  display: none;
+}
+
+.avi-character [data-motion] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.avi-demonstrating [data-motion] {
+  animation-duration: var(--avi-motion-duration, 1800ms);
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+.avi-demonstrating[data-avi-pose="smile"] [data-motion] {
+  animation-name: avi-smile;
+}
+
+.avi-demonstrating[data-avi-pose="tube"] [data-motion] {
+  animation-name: avi-tube;
+}
+
+.avi-demonstrating[data-avi-pose="fence"] [data-motion] {
+  animation-name: avi-fence;
+}
+
+.avi-demonstrating[data-avi-pose="elephant"] [data-motion] {
+  animation-name: avi-elephant;
+  transform-origin: 50% 15%;
+}
+
+.avi-demonstrating[data-avi-pose="clock"] [data-motion] {
+  animation-name: avi-clock;
+}
+
+.avi-demonstrating[data-avi-pose="swing"] [data-motion] {
+  animation-name: avi-swing;
+  transform-origin: 50% 84%;
+}
+
+.avi-demonstrating[data-avi-pose="needle"] [data-motion] {
+  animation-name: avi-needle;
+  transform-origin: 50% 16%;
+}
+
+.avi-demonstrating[data-avi-pose="cup"] [data-motion] {
+  animation-name: avi-cup;
+  transform-origin: 50% 84%;
+}
+
+.avi-demonstrating[data-avi-pose="horse"] [data-motion] {
+  animation-name: avi-horse;
+  transform-origin: 50% 86%;
+}
+
+.avi-demonstrating[data-avi-pose="jam"] [data-motion] {
+  animation-name: avi-jam;
+  transform-origin: 50% 88%;
+}
+
+@keyframes avi-smile {
+  0% { transform: scale(.48, .34); }
+  33%, 100% { transform: scale(1); }
+}
+
+@keyframes avi-tube {
+  0% { transform: scale(1.42, .32); }
+  35%, 100% { transform: scale(1); }
+}
+
+@keyframes avi-fence {
+  0% { transform: scale(.54, .48); }
+  26%, 100% { transform: scale(1); }
+}
+
+@keyframes avi-elephant {
+  0% { transform: scale(1.42, .35); }
+  26%, 61% { transform: scale(1); }
+  73% { transform: rotate(-10deg); }
+  87% { transform: rotate(10deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes avi-clock {
+  0% { transform: translateX(-5px) scaleX(.35); }
+  14%, 27%, 62%, 74%, 100% { transform: translateX(0) scaleX(1); }
+  38%, 50%, 85%, 94% { transform: translateX(-10px) scaleX(-1); }
+}
+
+@keyframes avi-swing {
+  0% { transform: scaleY(.3); }
+  14%, 24%, 63%, 74%, 100% { transform: scaleY(1); }
+  37%, 50%, 85%, 94% { transform: scaleY(-.75); }
+}
+
+@keyframes avi-needle {
+  0% { transform: scale(1.25, .2); }
+  40%, 100% { transform: scale(1); }
+}
+
+@keyframes avi-cup {
+  0% { transform: scaleY(.34); }
+  22% { transform: scaleY(.62); }
+  45%, 100% { transform: scaleY(1); }
+}
+
+@keyframes avi-horse {
+  0%, 34%, 65%, 88% { transform: scaleY(.44); }
+  25%, 55%, 80%, 100% { transform: scaleY(1); }
+}
+
+@keyframes avi-jam {
+  0% { transform: scaleY(.42); }
+  21% { transform: rotate(-31deg); }
+  39% { transform: rotate(8deg); }
+  52% { transform: rotate(24deg) scaleY(.85); }
+  65%, 73% { transform: scaleY(.4); }
+  91%, 100% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avi-demonstrating [data-motion] {
+    animation-timing-function: steps(1, end);
+  }
+}
