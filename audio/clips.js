@@ -36,5 +36,16 @@ export const clips = {
   "logic-leaf": "Екі гүлден кейін бір жапырақ келеді. Келесі суретті таңда.",
   "logic-shape": "Үш пішін бір ретпен қайталанады. Келесі пішінді таңда.",
   "breath-in": "Жай дем ал.",
-  "breath-out": "Баяу дем шығар."
+  "breath-out": "Баяу дем шығар.",
+  "words-odd-instructions": "Төрт суретті қара. Басқаларға ұқсамайтын затты тап.",
+  "words-odd-explain": "Неліктен бұл зат артық?",
+  "words-sentence-instructions": "Суретке қара. Сөздерді ретімен қойып, сөйлем құрастыр.",
+  "words-finished": "Жарайсың! Тапсырмаларды аяқтадың!",
+  "words-sentence-read": "Әли кітап оқыды.",
+  "words-sentence-play": "Балалар аулада ойнады.",
+  "words-sentence-water": "Айша гүлдерді суарды.",
+  "words-sentence-shop": "Әкем дүкеннен нан сатып алды.",
+  "words-sentence-school": "Оқушылар мектепке ерте келді.",
+  "words-sentence-cook": "Анам асүйде тамақ дайындады.",
+  "words-sentence-birds": "Құстар ағашқа қонды."
 };

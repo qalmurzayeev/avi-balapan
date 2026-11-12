@@ -3,6 +3,7 @@ import { createAudio } from './audio.js';
 import { mountCharacter } from './character.js';
 import { exercises, greeting, modes, praise, repeatPrompt, sections } from './content.js';
 import { icon, illustration } from './icons.js';
+import { mountWords } from './words.js';
 
 const main = document.querySelector('#main');
 const headerActions = document.querySelector('#header-actions');
@@ -52,14 +53,14 @@ function announce(message, symbol = star) {
   toastTimer = setTimeout(() => toast.classList.remove('visible'), 3000);
 }
 
-function award(id, label, section) {
+function award(id, label, section, { showToast = true } = {}) {
   if (earned.has(id)) return false;
   earned.add(id);
   progress.awards.push({ id, label, section });
   persist();
   updateHeader();
   audio.reward();
-  announce('Жарайсың! Бір жұлдызша алдың!');
+  if (showToast) announce('Жарайсың! Бір жұлдызша алдың!');
   return true;
 }
 
@@ -122,7 +123,7 @@ function renderHome() {
     <section class="section-picker" id="sections" aria-labelledby="sections-title">
       <div class="picker-heading">
         <h2 id="sections-title" tabindex="-1">Бөлімді таңда</h2>
-        <span class="section-count">6 бөлім</span>
+        <span class="section-count">${sections.length} бөлім</span>
       </div>
       <div class="cards">${sections.map(section => `
         <a class="section-card ${section.color}" href="#${section.id}">
@@ -147,12 +148,16 @@ function pageHeading(section, title = section.title) {
     </div>`;
 }
 
-function renderSection(section) {
+function renderSection(section, variant) {
   main.innerHTML = `<div class="inside-page">${pageHeading(section)}<div id="activity"></div></div>`;
-  cleanup = mountActivity(document.querySelector('#activity'), section.id, {
+  const panel = document.querySelector('#activity');
+  const actions = {
     speak: audio.speak,
-    award: (id, label) => award(id, label, section.id),
-  });
+    award: (id, label) => award(id, label, section.id, { showToast: section.id !== 'words' }),
+  };
+  cleanup = section.id === 'words'
+    ? mountWords(panel, variant, actions)
+    : mountActivity(panel, section.id, actions);
 }
 
 function renderArticulation(index, focusMode = false) {
@@ -373,7 +378,7 @@ function renderAwards() {
 }
 
 function route(shouldFocus = true) {
-  const [page, exerciseId] = location.hash.slice(1).split('/');
+  const [page, variant] = location.hash.slice(1).split('/');
   const section = sections.find(item => item.id === page);
   const nav = page === 'awards' ? 'awards' : page === 'sections' || section ? 'sections' : 'home';
   const title = section?.title || (page === 'awards' ? 'Менің жетістіктерім' : '');
@@ -389,9 +394,9 @@ function route(shouldFocus = true) {
   }
 
   if (page === 'articulation') {
-    renderArticulation(Math.max(0, exercises.findIndex(item => item.id === exerciseId)));
+    renderArticulation(Math.max(0, exercises.findIndex(item => item.id === variant)));
   } else if (section) {
-    renderSection(section);
+    renderSection(section, variant);
   } else if (page === 'awards') {
     renderAwards();
   } else {
@@ -404,8 +409,10 @@ function route(shouldFocus = true) {
     target.scrollIntoView({ block: 'start' });
   } else if (shouldFocus) {
     window.scrollTo(0, 0);
-    if (exerciseId) document.querySelector('#exercise-name')?.focus({ preventScroll: true });
-    else (document.querySelector('#page-title') || main).focus({ preventScroll: true });
+    const target = page === 'articulation' && variant
+      ? document.querySelector('#exercise-name')
+      : document.querySelector('#page-title');
+    (target || main).focus({ preventScroll: true });
   }
 }
 

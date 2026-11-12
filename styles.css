@@ -188,6 +188,7 @@ img { display: block; max-width: 100%; }
 .honey { --tile: #fff1cb; --tile-edge: #f4e5ac; --tile-ink: #765014; }
 .rose { --tile: #fce9e9; --tile-edge: #f7dada; --tile-ink: #8a4355; }
 .lime { --tile: #edf5dc; --tile-edge: #e1ecc9; --tile-ink: #52752c; }
+.peach { --tile: #ffecd8; --tile-edge: #f5d9b7; --tile-ink: #86451f; }
 .section-card, .award-card {
   position: relative;
   min-width: 0;

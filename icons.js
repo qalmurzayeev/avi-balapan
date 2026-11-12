@@ -22,6 +22,7 @@ const illustrations = {
   shapes: '<circle cx="18" cy="19" r="10" fill="#f79a7e" stroke="#9e4d39"/><rect x="29" y="29" width="17" height="17" rx="4" transform="rotate(9 38 38)" fill="#a08ce4" stroke="#654d9e"/><path d="m33 14 12 1-5-11Z" fill="#f7c54c" stroke="#996319"/><path d="M10 36h8m-4-4v8" stroke="#996319"/>',
   hand: '<path d="M18 46 9 30c-2-4 2-7 5-4l4 4-3-16a3 3 0 0 1 6-1l3 13-1-18a3 3 0 1 1 6 0l1 17 2-14a3 3 0 1 1 6 1l-2 15 4-9a3 3 0 0 1 6 2l-5 18c-2 8-7 12-14 12Z" fill="#f6b38f" stroke="#975241"/><path d="M22 35c4-2 9 0 11 3" stroke="#975241"/>',
   puzzle: '<path d="M14 12h10c-2-7 9-7 8 0h11v10c7-2 7 9 0 8v12H31c2-7-9-7-8 0h-9V31c-7 2-7-9 0-8Z" fill="#9aca6c" stroke="#4f7528"/><path d="m44 5 4 2m3 4 2 3M6 43l3 4m3 3 3 1" stroke="#4f7528"/>',
+  book: '<path d="M28 16c-7-5-15-6-22-3v29c7-3 15-2 22 3 7-5 15-6 22-3V13c-7-3-15-2-22 3Z" fill="#fff9e9" stroke="#955b35"/><path d="M28 16v29" stroke="#955b35"/><path d="M11 21c4-1 8 0 12 2m-12 5c4-1 8 0 12 2m-12 5c4-1 8 0 12 2m10-15c4-2 8-3 12-2m-12 9c4-2 8-3 12-2m-12 9c4-2 8-3 12-2" stroke="#ba794d"/><path d="m42 4 1.6 3.2L47 8l-2.5 2.3.5 3.4-3-1.7-3 1.7.5-3.4L37 8l3.4-.8Z" fill="#f8bf5d" stroke="#955b35" stroke-width="1.3"/>',
 };
 
 export function icon(name) {

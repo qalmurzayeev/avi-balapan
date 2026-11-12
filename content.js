@@ -9,6 +9,7 @@ export const sections = [
   { id: 'cognition', title: 'Танымдық ойындар', description: 'Түстерді, пішіндерді және жануарларды тап.', icon: 'shapes', color: 'honey' },
   { id: 'fingers', title: 'Саусақ гимнастикасы', description: 'Саусақтарыңмен көңілді қимылдар жаса.', icon: 'hand', color: 'rose' },
   { id: 'logic', title: 'Логикалық тапсырмалар', description: 'Қатарды жалғастырып, келесі суретті тап.', icon: 'puzzle', color: 'lime' },
+  { id: 'words', title: 'Сөз әлемі', description: 'Артық сөзді тап және суретке қарап сөйлем құрастыр.', icon: 'book', color: 'peach', detail: '2 ойын' },
 ];
 
 export const exercises = [
