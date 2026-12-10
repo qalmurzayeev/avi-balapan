@@ -19,27 +19,6 @@ const speechRounds = [
   },
 ];
 
-const fingerRounds = [
-  {
-    key: 'open-close',
-    pictures: ['🖐️', '✊'],
-    name: 'Аш та, жұм',
-    line: 'Алақаныңды аш. Саусақтарыңды жұдырық қылып жұм. Үш рет қайтала.',
-  },
-  {
-    key: 'finger-steps',
-    pictures: ['✌️', '👆'],
-    name: 'Саусақтар жүреді',
-    line: 'Сұқ саусағың мен ортаңғы саусағыңды үстелге қой. Екеуін кезек қозғап, үш қадам жаса.',
-  },
-  {
-    key: 'clap',
-    pictures: ['🙌', '👏'],
-    name: 'Шапалақ',
-    line: 'Екі алақаныңды бір-біріне жай тигіз. Үш рет шапалақта.',
-  },
-];
-
 const cognitionRounds = [
   {
     key: 'yellow',
@@ -93,7 +72,6 @@ const logicRounds = [
 
 const roundSets = {
   speech: speechRounds,
-  fingers: fingerRounds,
   cognition: cognitionRounds,
   logic: logicRounds,
 };
@@ -140,11 +118,6 @@ function drawFinish(panel, count, starCount) {
 function drawRoundStage(id, round, result) {
   if (id === 'speech') {
     return `<div class="activity-word">${picture(round.picture, round.word)}<strong>${round.word}</strong></div>`;
-  }
-  if (id === 'fingers') {
-    return `<div class="activity-gestures" aria-hidden="true">
-      <span>${round.pictures[0]}</span><span class="activity-gesture-arrow">→</span><span>${round.pictures[1]}</span>
-    </div>`;
   }
 
   const pattern = round.pattern ? `<div class="activity-pattern" role="group" aria-label="Үлгі">

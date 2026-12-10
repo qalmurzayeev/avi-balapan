@@ -163,20 +163,6 @@
   font-size: clamp(1.6rem, 5vw, 2.7rem);
 }
 
-.activity-gestures {
-  display: flex;
-  align-items: center;
-  gap: clamp(8px, 2vw, 18px);
-  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
-  font-size: clamp(3.1rem, 8vw, 5.75rem);
-  line-height: 1;
-}
-
-.activity-gesture-arrow {
-  color: #725599;
-  font: 800 clamp(1.45rem, 3vw, 2.3rem)/1 sans-serif;
-}
-
 .activity-pattern,
 .activity-choices {
   display: flex;

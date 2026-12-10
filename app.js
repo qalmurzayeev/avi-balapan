@@ -2,8 +2,12 @@ import { mountActivity } from './activities.js';
 import { createAudio } from './audio.js';
 import { mountBreathing } from './breathing.js';
 import { mountCharacter } from './character.js';
+import { cognitionGames, mountCognition } from './cognition.js';
 import { exercises, greeting, modes, praise, repeatPrompt, sections } from './content.js';
+import { mountFingers } from './fingers.js';
+import { mountGameLevels } from './game-levels.js';
 import { icon, illustration } from './icons.js';
+import { mountLogic } from './logic.js';
 import { mountSpeech } from './speech.js';
 import { mountWords } from './words.js';
 
@@ -143,9 +147,12 @@ function renderHome() {
 }
 
 function pageHeading(section, title = section.title) {
+  const art = section.id === 'fingers'
+    ? '<img class="finger-heading-art" src="./assets/fingers/open-close-start.webp" width="48" height="48" alt="">'
+    : illustration(section.icon);
   return `<a href="#sections" class="back-link">${icon('back')} Барлық бөлімдер</a>
     <div class="page-heading ${section.color}">
-      <div class="card-illustration">${illustration(section.icon)}</div>
+      <div class="card-illustration">${art}</div>
       <h1 id="page-title" tabindex="-1">${title}</h1>
     </div>`;
 }
@@ -168,9 +175,25 @@ function renderSection(section, variant) {
     stopSpeech: audio.stopSpeech,
     setMusicQuiet: audio.setMusicQuiet,
     award: (id, label) => award(id, label, section.id, { showToast: section.id !== 'words' }),
+    hasAward: (id) => earned.has(id),
   };
   if (section.id === 'speech') {
     cleanup = mountSpeech(panel, variant, actions);
+    return;
+  }
+  if (section.id === 'fingers') {
+    cleanup = mountFingers(panel, variant, actions);
+    return;
+  }
+  if (section.id === 'logic') {
+    cleanup = mountLogic(panel, variant, section, actions);
+    return;
+  }
+  if (section.id === 'cognition') {
+    cleanup = mountGameLevels(panel, variant, {
+      section, games: cognitionGames, levels: ['Жеңіл', 'Орташа', 'Күрделі'], actions,
+      mount: (gamePanel, game, options) => mountCognition(gamePanel, game?.id, options),
+    });
     return;
   }
   cleanup = section.id === 'words'

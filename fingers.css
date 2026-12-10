@@ -1,0 +1,63 @@
+.finger-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+.finger-picker a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--forest);
+  font-size: .91rem;
+  font-weight: 860;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.finger-picker a:hover, .finger-picker a[aria-current] { background: var(--mint); border-color: #c7e2cf; color: var(--green-dark); }
+.finger-picker a[aria-current] { box-shadow: inset 0 -3px #c7e2cf; }
+
+.finger-heading-art {
+  width: 92%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 11px;
+}
+
+.finger-card .finger-visual {
+  display: grid;
+  align-content: center;
+  gap: 9px;
+  place-items: stretch;
+  padding: 13px;
+}
+
+.finger-visual video, .finger-poses img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #eee6f6;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.finger-poses { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.finger-poses figure { margin: 0; min-width: 0; display: grid; grid-template-columns: 48% 1fr; align-items: center; gap: 5px; }
+.finger-poses img { border-radius: 7px; }
+.finger-poses figcaption { font-size: .81rem; font-weight: 850; color: var(--forest); }
+.finger-navigation { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+.finger-card .activity-controls .icon { width: 17px; height: 17px; }
+.finger-card .activity-controls button:disabled { color: var(--green-dark); background: var(--mint); }
+
+@media (max-width: 450px) {
+  .finger-picker a { flex: 1 0 30%; font-size: .84rem; padding-inline: 5px; }
+  .finger-card .finger-visual { padding: 9px; }
+}

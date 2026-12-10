@@ -6,9 +6,9 @@ export const sections = [
   { id: 'articulation', title: 'Артикуляциялық гимнастика', description: 'Авиге қарап, ерін мен тіл қимылдарын қайтала.', icon: 'mouth', color: 'mint', detail: '10 жаттығу' },
   { id: 'breathing', title: 'Тыныс алу жаттығулары', description: 'Төрт жыл мезгілінде тыныспен ойна.', icon: 'wind', color: 'sky', detail: '8 тапсырма' },
   { id: 'speech', title: 'Сөйлеуді дамыту', description: 'Сөздерді тыңда, сөйлем құра және әңгіме айт.', icon: 'speech', color: 'lavender', detail: '3 деңгей' },
-  { id: 'cognition', title: 'Танымдық ойындар', description: 'Түстерді, пішіндерді және жануарларды тап.', icon: 'shapes', color: 'honey' },
-  { id: 'fingers', title: 'Саусақ гимнастикасы', description: 'Саусақтарыңмен көңілді қимылдар жаса.', icon: 'hand', color: 'rose' },
-  { id: 'logic', title: 'Логикалық тапсырмалар', description: 'Қатарды жалғастырып, келесі суретті тап.', icon: 'puzzle', color: 'lime' },
+  { id: 'cognition', title: 'Танымдық ойындар', description: 'Суреттерді есте сақта, топтастыр және салыстыр.', icon: 'shapes', color: 'honey', detail: '3 деңгей' },
+  { id: 'fingers', title: 'Саусақ гимнастикасы', description: 'Қолдың көрсетіліміне қарап, қимылдарды қайтала.', icon: 'hand', color: 'rose', detail: '8 жаттығу' },
+  { id: 'logic', title: 'Логикалық тапсырмалар', description: 'Заңдылықты тап, суретті толықтыр және лабиринттен өт.', icon: 'puzzle', color: 'lime', detail: '3 деңгей' },
   { id: 'words', title: 'Сөз әлемі', description: 'Артық сөзді тап және суретке қарап сөйлем құрастыр.', icon: 'book', color: 'peach', detail: '2 ойын' },
 ];
 
