@@ -4,6 +4,7 @@ import { mountBreathing } from './breathing.js';
 import { mountCharacter } from './character.js';
 import { exercises, greeting, modes, praise, repeatPrompt, sections } from './content.js';
 import { icon, illustration } from './icons.js';
+import { mountSpeech } from './speech.js';
 import { mountWords } from './words.js';
 
 const main = document.querySelector('#main');
@@ -164,8 +165,14 @@ function renderSection(section, variant) {
   }
   const actions = {
     speak: audio.speak,
+    stopSpeech: audio.stopSpeech,
+    setMusicQuiet: audio.setMusicQuiet,
     award: (id, label) => award(id, label, section.id, { showToast: section.id !== 'words' }),
   };
+  if (section.id === 'speech') {
+    cleanup = mountSpeech(panel, variant, actions);
+    return;
+  }
   cleanup = section.id === 'words'
     ? mountWords(panel, variant, actions)
     : mountActivity(panel, section.id, actions);
