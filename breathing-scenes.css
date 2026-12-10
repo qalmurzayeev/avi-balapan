@@ -1,0 +1,837 @@
+.breathing-scene {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  min-block-size: 150px;
+  background: linear-gradient(160deg, var(--sky), var(--sky-light) 64%, var(--ground-light));
+  user-select: none;
+}
+
+.breathing-scene--winter {
+  --sky: #bcdff4;
+  --sky-light: #e8f6fa;
+  --far-hill: #c4e9ec;
+  --near-hill: #d9eff7;
+  --ground: #d2eaf4;
+  --ground-light: #f4fbfe;
+  --wind: #f8feff;
+  --sun: #fff;
+  --sun-glow: #ffffff99;
+}
+
+.breathing-scene--spring {
+  --sky: #cce9e8;
+  --sky-light: #f0f8e4;
+  --far-hill: #9fd3b9;
+  --near-hill: #b9deab;
+  --ground: #a9d5a5;
+  --ground-light: #def0be;
+  --wind: #f8fff0;
+  --sun: #fff9d8;
+  --sun-glow: #fff8ddaa;
+}
+
+.breathing-scene--summer {
+  --sky: #f4dfa8;
+  --sky-light: #fbf3cb;
+  --far-hill: #bcd58f;
+  --near-hill: #d3dfa0;
+  --ground: #b4d29c;
+  --ground-light: #eaf0b7;
+  --wind: #fffdf1;
+  --sun: #fff3a5;
+  --sun-glow: #fff0abac;
+}
+
+.breathing-scene--autumn {
+  --sky: #f6d9b6;
+  --sky-light: #fbecd0;
+  --far-hill: #d5a982;
+  --near-hill: #e9c598;
+  --ground: #d8ac75;
+  --ground-light: #efd8a1;
+  --wind: #fff9e6;
+  --sun: #fff7cd;
+  --sun-glow: #fff3c0a8;
+}
+
+.breathing-sky-light {
+  position: absolute;
+  top: 13%;
+  left: 77%;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #fff, var(--sun));
+  box-shadow: 0 0 0 1.5cqw var(--sun-glow), 0 0 6cqw var(--sun-glow);
+}
+
+.breathing-cloud {
+  position: absolute;
+  top: 24%;
+  left: 7%;
+  width: 20%;
+  height: 7%;
+  border-radius: 50% 52% 48% 50%;
+  background: #fff9;
+}
+
+.breathing-cloud::before, .breathing-cloud::after {
+  position: absolute;
+  bottom: 34%;
+  width: 40%;
+  height: 115%;
+  border-radius: 50%;
+  background: inherit;
+  content: '';
+}
+
+.breathing-cloud::before { left: 15%; }
+.breathing-cloud::after { left: 44%; height: 150%; }
+.breathing-cloud--right { top: 31%; left: 70%; transform: scale(.7); }
+
+.breathing-ridge {
+  position: absolute;
+  bottom: 15%;
+  left: -15%;
+  width: 84%;
+  height: 41%;
+  border-radius: 46% 54% 0 0 / 41% 55% 0 0;
+  background: var(--far-hill);
+  transform: rotate(5deg);
+}
+
+.breathing-ridge--near {
+  bottom: 9%;
+  left: 39%;
+  width: 74%;
+  height: 39%;
+  border-radius: 59% 35% 0 0 / 55% 38% 0 0;
+  background: var(--near-hill);
+  transform: rotate(-6deg);
+}
+
+.breathing-ground {
+  position: absolute;
+  inset: 71% -8% -19% -8%;
+  border-radius: 47% 59% 0 0 / 44% 35% 0 0;
+  background:
+    radial-gradient(ellipse at 50% 7%, var(--ground-light), transparent 70%),
+    linear-gradient(var(--ground-light), var(--ground));
+  box-shadow: 0 -.6cqw 1.6cqw #fff5;
+}
+
+.breathing-ground::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 27% 30%, #fff5 0 4%, transparent 5%),
+    radial-gradient(ellipse at 56% 47%, #fff5 0 4%, transparent 5%),
+    radial-gradient(ellipse at 87% 35%, #fff6 0 4%, transparent 5%),
+    radial-gradient(ellipse at 11% 50%, #fff5 0 5%, transparent 6%);
+  content: '';
+}
+
+.breathing-pine, .breathing-meadow-flower, .breathing-flake, .breathing-snowball,
+.breathing-leaf, .breathing-bubble, .breathing-apple {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--size) * 1cqw);
+}
+
+.breathing-pine {
+  --pine: #7bafad;
+  height: calc(var(--size) * 1.5cqw);
+  transform: translate(-50%, -85%);
+}
+
+.breathing-pine i, .breathing-pine::before, .breathing-pine::after {
+  position: absolute;
+  inset: 31% 7% 18%;
+  border-radius: 34%;
+  background: linear-gradient(95deg, var(--pine) 42%, #fff9);
+  clip-path: polygon(50% 0, 92% 79%, 97% 96%, 73% 100%, 50% 95%, 25% 100%, 3% 96%, 8% 79%);
+  content: '';
+}
+
+.breathing-pine::before { inset: 15% 16% 40%; }
+.breathing-pine::after { inset: 0 26% 59%; }
+.breathing-pine--soft { --pine: #ce8d67; opacity: .76; }
+
+.breathing-meadow-flower {
+  z-index: 1;
+  height: calc(var(--size) * .95cqw);
+  transform: translate(-50%, -88%) rotate(var(--tilt));
+}
+
+.breathing-meadow-flower::before {
+  position: absolute;
+  inset: 28% 46% 0 46%;
+  border-radius: 50% 10% 35% 20%;
+  background: #75ae75;
+  content: '';
+}
+
+.breathing-meadow-flower i {
+  position: absolute;
+  inset: 58% 18% 17% 52%;
+  border-radius: 90% 5% 90% 5%;
+  background: #83bd7c;
+  transform: rotate(-17deg);
+}
+
+.breathing-meadow-flower b {
+  --petal: #f6a9ba;
+  position: absolute;
+  inset: 13% 36% 54%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff1ad 12%, #eda64b 69%);
+  box-shadow: 0 -.12em var(--petal);
+  outline: .1cqw solid #fff5;
+}
+
+.breathing-meadow-flower b::before {
+  position: absolute;
+  z-index: -1;
+  inset: -65% -69%;
+  background:
+    radial-gradient(ellipse at 50% 31%, var(--petal) 22%, transparent 25%),
+    radial-gradient(ellipse at 24% 54%, var(--petal) 18%, transparent 21%),
+    radial-gradient(ellipse at 77% 54%, var(--petal) 18%, transparent 21%),
+    radial-gradient(ellipse at 35% 77%, var(--petal) 18%, transparent 21%),
+    radial-gradient(ellipse at 64% 77%, var(--petal) 18%, transparent 21%);
+  content: '';
+}
+
+.breathing-scene--summer .breathing-meadow-flower b { --petal: #fff7dd; }
+.breathing-landing-flower:nth-of-type(3n) b { --petal: #ddbbf3; }
+.breathing-landing-flower:nth-of-type(3n + 1) b { --petal: #ffd582; }
+
+.breathing-air {
+  position: absolute;
+  z-index: 3;
+  top: 38%;
+  left: 16%;
+  width: 34%;
+  height: 28%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.breathing-air i {
+  position: absolute;
+  inset: 10% 26% 42% 2%;
+  border-radius: 0 48% 50% 0;
+  border-top: .58cqw solid var(--wind);
+  border-right: .42cqw solid var(--wind);
+  filter: drop-shadow(0 .3cqw .4cqw #53897b63);
+}
+
+.breathing-air i:nth-child(2) { inset: 39% 6% 17% 17%; }
+.breathing-air i:nth-child(3) { inset: 73% 39% 0 5%; }
+.is-guiding .breathing-air { animation: breathing-air 2.35s ease-in-out infinite; }
+.breathing-scene--flower.is-guiding .breathing-air { animation-direction: reverse; }
+
+.is-guiding :is(.breathing-flake, .breathing-snowball, .breathing-leaf) {
+  animation: breathing-rustle 2.3s calc(var(--i) * 65ms) ease-in-out infinite;
+}
+
+.is-guiding .breathing-butterfly :is(i, b) { animation: breathing-wing 1.2s ease-in-out infinite; }
+.is-guiding .breathing-bloom-head { animation: breathing-bud 2.35s ease-in-out infinite; }
+.is-guiding .breathing-wand { animation: breathing-wand 2.35s ease-in-out infinite; }
+
+@keyframes breathing-air {
+  0%, 100% { opacity: 0; transform: translateX(-19%); }
+  50% { opacity: .85; transform: translateX(23%); }
+}
+
+@keyframes breathing-rustle {
+  0%, 100% { transform: translate(-50%, -50%) rotate(var(--tilt)); }
+  55% { transform: translate(-31%, -62%) rotate(calc(var(--tilt) + 9deg)); }
+}
+
+@keyframes breathing-bud {
+  0%, 100% { transform: rotate(-12deg) scale(1); }
+  55% { transform: rotate(-7deg) scale(1.07); }
+}
+
+@keyframes breathing-wand {
+  0%, 100% { transform: rotate(-24deg); }
+  55% { transform: rotate(-19deg); }
+}
+
+/* Winter */
+.breathing-flake {
+  z-index: 2;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 .3cqw .4cqw #75adcc);
+  transform: translate(-50%, -50%) rotate(var(--tilt));
+}
+
+.breathing-flake i {
+  position: absolute;
+  inset: 0 46% 0 46%;
+  border-radius: 1cqw;
+  background: #fafdff;
+}
+
+.breathing-flake i:nth-child(2) { transform: rotate(60deg); }
+.breathing-flake i:nth-child(3) { transform: rotate(120deg); }
+
+.breathing-flake i::before, .breathing-flake i::after {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: calc(var(--size) * .18cqw);
+  aspect-ratio: 1;
+  border-radius: 10%;
+  border-bottom: calc(var(--size) * .065cqw) solid #fafdff;
+  border-right: calc(var(--size) * .065cqw) solid #fafdff;
+  transform: translateX(-50%) rotate(45deg);
+  content: '';
+}
+
+.breathing-flake i::after { top: 66%; transform: translateX(-50%) rotate(225deg); }
+.is-acting .breathing-flake { animation: breathing-flake 3.05s calc(var(--i) * 70ms) ease-in-out both; }
+.is-finished .breathing-flake { transform: translate(135%, 40%) rotate(calc(var(--tilt) + 55deg)); }
+
+@keyframes breathing-flake {
+  0% { transform: translate(-50%, -50%) rotate(var(--tilt)); }
+  40% { transform: translate(45%, -160%) rotate(calc(var(--tilt) + 85deg)); }
+  75% { transform: translate(190%, -60%) rotate(calc(var(--tilt) + 175deg)); }
+  100% { transform: translate(135%, 40%) rotate(calc(var(--tilt) + 55deg)); }
+}
+
+.breathing-snowman {
+  position: absolute;
+  z-index: 1;
+  inset: 14% 33% 18% 33%;
+  filter: drop-shadow(0 .6cqw .7cqw #6ca7bb60);
+}
+
+.breathing-snowman-body, .breathing-snowman-head {
+  position: absolute;
+  inset: 42% 20% 0;
+  border-radius: 48% 52% 45% 45%;
+  background: radial-gradient(ellipse at 36% 20%, #fff 18%, #f3fbff 54%, #b4dbe8 100%);
+}
+
+.breathing-snowman-body::after {
+  position: absolute;
+  top: 36%;
+  left: 48%;
+  width: 8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #527b8c;
+  box-shadow: 0 2.9cqw #527b8c;
+  content: '';
+}
+
+.breathing-snowman-head { inset: 21% 28% 50%; border-radius: 48%; }
+
+.breathing-snowman-head::before {
+  position: absolute;
+  inset: 37% 65% 47% 28%;
+  border-radius: 50%;
+  background: #375d6a;
+  box-shadow: 5cqw 0 #375d6a, -1cqw 1.2cqw 0 .25cqw #f5b5b8, 6cqw 1.2cqw 0 .25cqw #f5b5b8;
+  content: '';
+}
+
+.breathing-snowman-head::after {
+  position: absolute;
+  inset: 50% 16% 28% 49%;
+  border-radius: 43% 82% 78% 43%;
+  background: linear-gradient(#ffbf79, #eb9259);
+  clip-path: polygon(0 0, 100% 59%, 3% 100%);
+  content: '';
+}
+
+.breathing-snowman-arm {
+  position: absolute;
+  inset: 45% 63% 49% 5%;
+  border-radius: 50% 20%;
+  background: #a0806d;
+  transform: rotate(26deg);
+}
+
+.breathing-snowman-arm + .breathing-snowman-arm { inset: 45% 3% 49% 65%; transform: rotate(-26deg); }
+
+.breathing-snowman-arm::after {
+  position: absolute;
+  inset: -110% 61% 62% 17%;
+  border-radius: 100%;
+  background: inherit;
+  transform: rotate(32deg);
+  content: '';
+}
+
+.breathing-snowman-hat {
+  position: absolute;
+  inset: 6% 32% 74% 32%;
+  border-radius: 31% 34% 12% 12%;
+  background: linear-gradient(125deg, #679baa, #396779);
+  transform: rotate(-8deg);
+}
+
+.breathing-snowman-hat::after {
+  position: absolute;
+  inset: 81% -25% -15%;
+  border-radius: 50%;
+  background: #396779;
+  content: '';
+}
+
+.breathing-snowman-scarf {
+  position: absolute;
+  inset: 46% 28% 42%;
+  border-radius: 38% 36% 47% 51%;
+  background: repeating-linear-gradient(100deg, #dc7f82 0 14%, #ef9c99 14% 30%);
+  transform: rotate(4deg);
+}
+
+.breathing-snowman-scarf::after {
+  position: absolute;
+  inset: 46% 13% -100% 64%;
+  border-radius: 10% 10% 30% 30%;
+  background: #da727b;
+  transform: rotate(-13deg);
+  content: '';
+}
+
+.breathing-snowball {
+  z-index: 2;
+  height: calc(var(--size) * .58cqw);
+  border-radius: 42% 51% 35% 44%;
+  background: radial-gradient(ellipse at 33% 15%, #fff 18%, #eaf7fc 50%, #b6d9e9 100%);
+  box-shadow: 0 .3cqw .6cqw #6da6cb53;
+  transform: translate(-50%, -50%);
+  --drift: calc((var(--i) + 1) * 1cqw);
+}
+
+.is-acting .breathing-snowball { animation: breathing-snowball 3.2s calc(var(--i) * 66ms) ease-out both; }
+.is-finished .breathing-snowball { transform: translate(calc(-50% + var(--drift)), 15%) rotate(20deg); }
+
+@keyframes breathing-snowball {
+  0% { transform: translate(-50%, -50%); }
+  31% { transform: translate(calc(-50% + var(--drift) * .35), -170%) rotate(28deg); }
+  60% { transform: translate(calc(-50% + var(--drift) * .70), -60%) rotate(55deg); }
+  100% { transform: translate(calc(-50% + var(--drift)), 15%) rotate(20deg); }
+}
+
+/* Spring and autumn canopies share the same silhouette. */
+.breathing-tree {
+  --crown: #85c987;
+  --crown-shade: #61ac78;
+  --crown-light: #b3dfa2;
+  position: absolute;
+  z-index: 1;
+  inset: 13% 31% 14%;
+}
+
+.breathing-scene--autumn .breathing-tree {
+  --crown: #e5a75c;
+  --crown-shade: #d79b5e;
+  --crown-light: #f6cb83;
+}
+
+.breathing-tree i {
+  position: absolute;
+  inset: 45% 39% 0 43%;
+  border-radius: 37% 27% 28% 27%;
+  background: linear-gradient(100deg, #c69c78, #9a7158 87%);
+  clip-path: polygon(17% 0, 77% 0, 80% 77%, 100% 99%, 3% 100%, 16% 79%);
+}
+
+.breathing-tree b {
+  position: absolute;
+  inset: 16% 12% 31% 10%;
+  border-radius: 43% 42% 45% 46%;
+  background: var(--crown);
+  filter: drop-shadow(0 .5cqw .7cqw #60875930);
+}
+
+.breathing-tree b::before, .breathing-tree b::after, .breathing-tree em {
+  position: absolute;
+  inset: 14% -8% -4% 37%;
+  border-radius: 52% 43% 47% 43%;
+  background: radial-gradient(ellipse at 33% 27%, var(--crown), var(--crown-shade));
+  content: '';
+}
+
+.breathing-tree b::after { inset: 21% 46% -7% -9%; }
+
+.breathing-tree em {
+  inset: 2% 23% 45% 22%;
+  background: radial-gradient(ellipse at 43% 26%, var(--crown-light), var(--crown) 80%);
+}
+
+.breathing-leaf {
+  --leaf-light: #c1e296;
+  --leaf-dark: #569d6e;
+  --vein: #e5f5ad;
+  z-index: 2;
+  height: calc(var(--size) * .61cqw);
+  border-radius: 80% 8% 74% 10%;
+  background: linear-gradient(155deg, var(--leaf-light), var(--leaf-dark));
+  box-shadow: 0 .25cqw .5cqw #52683c38;
+  transform: translate(-50%, -50%) rotate(var(--tilt));
+}
+
+.breathing-leaf::after {
+  position: absolute;
+  top: 48%;
+  left: 9%;
+  width: 76%;
+  height: .18cqw;
+  border-radius: 50%;
+  background: var(--vein);
+  transform: rotate(-13deg);
+  content: '';
+}
+
+.breathing-scene--autumn .breathing-leaf { --leaf-light: #ffe893; --leaf-dark: #e0a64b; --vein: #fff3b3; }
+.breathing-scene--hedgehog .breathing-leaf:nth-of-type(even) { --leaf-light: #ffcc80; --leaf-dark: #d98558; }
+.breathing-scene--leaves.is-acting .breathing-tree-leaf { animation: breathing-tree-leaf 1.68s calc(var(--i) * 45ms) ease-in-out 2; }
+
+@keyframes breathing-tree-leaf {
+  0%, 100% { transform: translate(-50%, -50%) rotate(var(--tilt)); }
+  28% { transform: translate(-95%, -57%) rotate(calc(var(--tilt) - 28deg)); }
+  72% { transform: translate(-12%, -44%) rotate(calc(var(--tilt) + 28deg)); }
+}
+
+.breathing-scene--autumn .breathing-tree-leaf {
+  --distance: 5cqw;
+  --landing-top: 77%;
+}
+
+.breathing-scene--autumn .breathing-tree-leaf:nth-of-type(3n) { --distance: 13cqw; }
+.breathing-scene--autumn .breathing-tree-leaf:nth-of-type(3n + 1) { --distance: 9cqw; }
+.breathing-scene--autumn .breathing-tree-leaf:nth-of-type(4n) { --landing-top: 79%; }
+.breathing-scene--autumn .breathing-tree-leaf:nth-of-type(4n + 1) { --landing-top: 81%; }
+.breathing-scene--autumn .breathing-tree-leaf:nth-of-type(4n + 2) { --landing-top: 83%; }
+.breathing-scene--autumn.is-acting .breathing-tree-leaf { animation: breathing-falling-leaf 3.0s calc(var(--i) * 95ms) ease-in-out both; }
+.breathing-scene--autumn.is-finished .breathing-tree-leaf { transform: translate(var(--distance), 0) rotate(calc(var(--tilt) + 145deg)); top: var(--landing-top); }
+
+@keyframes breathing-falling-leaf {
+  0% { transform: translate(-50%, -50%) rotate(var(--tilt)); top: var(--y); }
+  24% { transform: translate(5cqw, 0) rotate(calc(var(--tilt) + 97deg)); }
+  52% { transform: translate(2cqw, 0) rotate(calc(var(--tilt) - 45deg)); }
+  79% { transform: translate(12cqw, 0) rotate(calc(var(--tilt) + 215deg)); }
+  100% { transform: translate(var(--distance), 0) rotate(calc(var(--tilt) + 145deg)); top: var(--landing-top); }
+}
+
+/* Butterfly */
+.breathing-butterfly {
+  position: absolute;
+  z-index: 2;
+  top: 42%;
+  left: 26%;
+  width: 15cqw;
+  height: 10cqw;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  filter: drop-shadow(0 .6cqw .6cqw #85647c4a);
+}
+
+.breathing-butterfly i, .breathing-butterfly b {
+  position: absolute;
+  inset: 0 51% 7% 0;
+  border-radius: 58% 64% 17% 74%;
+  background: radial-gradient(ellipse at 32% 30%, #fff6be 0 8%, transparent 10%), linear-gradient(128deg, #ffce92, #e5859e 67%, #c078a5);
+  box-shadow: inset 0 0 0 .4cqw #fae0bc8c;
+  transform-origin: right center;
+}
+
+.breathing-butterfly b {
+  inset: 0 0 7% 51%;
+  border-radius: 64% 58% 74% 17%;
+  background: radial-gradient(ellipse at 64% 30%, #fff6be 0 8%, transparent 10%), linear-gradient(232deg, #ffce92, #e5859e 67%, #c078a5);
+  transform-origin: left center;
+}
+
+.breathing-butterfly i::after, .breathing-butterfly b::after {
+  position: absolute;
+  inset: 58% 12% -6% 32%;
+  border-radius: 63% 30% 67% 54%;
+  background: linear-gradient(120deg, #dd8cb0, #bd76a9);
+  box-shadow: inset 0 0 0 .35cqw #ffc1c9a3;
+  content: '';
+}
+
+.breathing-butterfly b::after { inset: 58% 32% -6% 12%; }
+
+.breathing-butterfly em {
+  position: absolute;
+  inset: 18% 46% 8% 46%;
+  border-radius: 50%;
+  background: #8a5d74;
+}
+
+.breathing-butterfly em::before, .breathing-butterfly em::after {
+  position: absolute;
+  inset: -30% 63% 82% -95%;
+  border: .25cqw solid #8a5d74;
+  border-bottom: 0;
+  border-right: 0;
+  border-radius: 50% 30% 0;
+  content: '';
+}
+
+.breathing-butterfly em::after { transform: translateX(94%) scaleX(-1); }
+.is-acting .breathing-butterfly { animation: breathing-butterfly-flight 3.7s ease-in-out both; }
+.is-acting .breathing-butterfly :is(i, b) { animation: breathing-wing .57s ease-in-out 6; }
+.is-finished .breathing-butterfly { top: 43%; left: 71%; transform: translate(-50%, -50%) rotate(12deg); }
+
+@keyframes breathing-butterfly-flight {
+  0% { top: 42%; left: 26%; transform: translate(-50%, -50%) rotate(-15deg); }
+  23% { top: 23%; left: 43%; transform: translate(-50%, -50%) rotate(10deg); }
+  46% { top: 32%; left: 51%; transform: translate(-50%, -50%) rotate(0deg); }
+  65% { top: 24%; left: 62%; transform: translate(-50%, -50%) rotate(-10deg); }
+  100% { top: 43%; left: 71%; transform: translate(-50%, -50%) rotate(12deg); }
+}
+
+@keyframes breathing-wing {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(.39) skewY(13deg); }
+}
+
+/* Summer */
+.breathing-bloom {
+  position: absolute;
+  z-index: 2;
+  inset: 12% 31% 16%;
+  filter: drop-shadow(0 .65cqw .7cqw #8a99563f);
+}
+
+.breathing-bloom-stem {
+  position: absolute;
+  inset: 37% 45% 0 48%;
+  border-radius: 44% 40% 41% 38%;
+  background: linear-gradient(90deg, #a8cb72, #6ba167);
+  transform: rotate(5deg);
+}
+
+.breathing-bloom-leaf {
+  position: absolute;
+  inset: 59% 50% 21% 12%;
+  border-radius: 6% 83% 6% 81%;
+  background: linear-gradient(152deg, #bbd98d, #75aa6d);
+  transform: rotate(-6deg);
+}
+
+.breathing-bloom-leaf + .breathing-bloom-leaf { inset: 51% 18% 30% 51%; transform: scaleX(-1) rotate(-6deg); }
+
+.breathing-bloom-head {
+  position: absolute;
+  inset: 15% 26% 43%;
+  display: grid;
+  place-items: center;
+  transform: rotate(-12deg);
+}
+
+.breathing-bloom-head i {
+  position: absolute;
+  inset: 3% 35% 47%;
+  border-radius: 50% 50% 35% 35%;
+  background: radial-gradient(ellipse at 48% 19%, #fff7bd 5%, #ffde80 50%, #e5a759 100%);
+  box-shadow: inset 0 .38cqw #fff2bf, 0 .25cqw .45cqw #a88a4f44;
+  transform: rotate(var(--angle)) translateY(40%) scaleX(.58) scaleY(.74);
+  transform-origin: 50% 94%;
+  transition: transform 2.9s cubic-bezier(.21, .59, .28, 1);
+}
+
+.breathing-bloom-head b {
+  position: absolute;
+  width: 28%;
+  aspect-ratio: 1;
+  border: .3cqw solid #ecad59;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 33%, #fce19a 15%, #e59a48 89%);
+  opacity: .6;
+  transform: scale(.7);
+  transition: transform 2.9s ease-out, opacity 2.9s ease-out;
+}
+
+:is(.is-acting, .is-finished) .breathing-bloom-head i { transform: rotate(var(--angle)) translateY(-21%) scale(1.17); }
+:is(.is-acting, .is-finished) .breathing-bloom-head b { opacity: 1; transform: scale(1.14); }
+
+.breathing-wand {
+  position: absolute;
+  z-index: 1;
+  inset: 31% 36% 14% 35%;
+  transform: rotate(-24deg);
+  filter: drop-shadow(0 .6cqw .75cqw #72908659);
+}
+
+.breathing-wand i {
+  position: absolute;
+  inset: 46% 45% 0 45%;
+  border-radius: 50% 50% 37% 37%;
+  background: linear-gradient(95deg, #81d2d3, #479caa);
+}
+
+.breathing-wand i + i {
+  inset: 41% 35% 39%;
+  border-radius: 55%;
+  background: linear-gradient(125deg, #b6e8df, #6bbbc4);
+}
+
+.breathing-wand b {
+  position: absolute;
+  inset: 0 18% 45%;
+  border: 1.65cqw solid #6db4c3;
+  border-top-color: #a4dbdc;
+  border-bottom-color: #529fb3;
+  border-radius: 47% 49% 55% 52%;
+  background: linear-gradient(132deg, #fdf6d5a8, #abe6df45 62%, #edb4d56e);
+  box-shadow: inset 0 0 0 .4cqw #dcf2dfcc;
+}
+
+.breathing-bubble {
+  --drift-x: calc((var(--i) - 2) * 4.1cqw);
+  --drift-y: calc(-13cqw - var(--i) * 2.1cqw);
+  z-index: 2;
+  aspect-ratio: 1;
+  border: .37cqw solid #fffbe5;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 31% 27%, #fffdf4 0 8%, transparent 9%), linear-gradient(127deg, #fff4c65c, #abded278 37%, #93cce7a6 65%, #efd0e999);
+  box-shadow: inset .48cqw -.47cqw .68cqw #a5b7dc6b, 0 .32cqw .55cqw #81aeb459;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.25);
+}
+
+.is-acting .breathing-bubble { animation: breathing-bubble 2.9s calc(var(--i) * 120ms) ease-out both; }
+.is-finished .breathing-bubble:nth-of-type(even) { opacity: .55; transform: translate(var(--drift-x), var(--drift-y)) scale(.78); }
+
+@keyframes breathing-bubble {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.25); }
+  24% { opacity: .97; }
+  61% { transform: translate(calc(var(--drift-x) * .6 + 2cqw), calc(var(--drift-y) * .65)) scale(.96); }
+  100% { opacity: .55; transform: translate(var(--drift-x), var(--drift-y)) scale(.78); }
+}
+
+/* Hedgehog and its hidden apples */
+.breathing-hedgehog {
+  position: absolute;
+  z-index: 1;
+  inset: 35% 46% 18% 16%;
+  filter: drop-shadow(0 .6cqw .8cqw #a4744a59);
+}
+
+.breathing-hedgehog i {
+  position: absolute;
+  inset: 0 8% 7% 0;
+  border-radius: 55% 55% 31% 38%;
+  background: radial-gradient(ellipse at 42% 19%, #bd8a70, #855f56 86%);
+  clip-path: polygon(0 66%, 6% 54%, 5% 41%, 14% 38%, 15% 23%, 25% 23%, 31% 10%, 39% 13%, 46% 0, 55% 10%, 65% 2%, 72% 13%, 82% 6%, 84% 21%, 93% 20%, 94% 38%, 99% 39%, 97% 79%, 83% 96%, 35% 100%, 13% 89%, 5% 78%);
+}
+
+.breathing-hedgehog i::after {
+  position: absolute;
+  inset: 2% 19% 30% 5%;
+  background: repeating-linear-gradient(128deg, transparent 0 9%, #f4c4a64a 9% 11%, transparent 11% 18%);
+  clip-path: ellipse(46% 48% at 54% 45%);
+  content: '';
+}
+
+.breathing-hedgehog b {
+  position: absolute;
+  inset: 30% 0 10% 38%;
+  border-radius: 43% 70% 43% 44%;
+  background: radial-gradient(ellipse at 50% 38%, #f8d6ac, #f0bf93 68%, #d8a780);
+  clip-path: polygon(0 49%, 7% 13%, 30% 0, 48% 11%, 73% 52%, 99% 52%, 100% 73%, 78% 97%, 15% 100%);
+}
+
+.breathing-hedgehog em {
+  position: absolute;
+  inset: 32% 43% 49% 43%;
+  border: .6cqw solid #f2c29c;
+  border-radius: 51% 49% 45% 49%;
+  background: #b98476;
+}
+
+.breathing-hedgehog small {
+  position: absolute;
+  inset: 49% 30% 43% 64%;
+  border-radius: 50%;
+  background: #4e4240;
+  box-shadow: .9cqw 1.25cqw 0 .4cqw #eab2a1;
+}
+
+.breathing-hedgehog small::after {
+  position: absolute;
+  top: 66%;
+  left: 475%;
+  width: 145%;
+  aspect-ratio: 1.18;
+  border-radius: 51% 41% 53% 46%;
+  background: radial-gradient(ellipse at 48% 31%, #8d7163 0 14%, #594743 22%);
+  content: '';
+}
+
+.breathing-apple {
+  z-index: 2;
+  aspect-ratio: 1.07;
+  border-radius: 42% 44% 52% 51%;
+  background: radial-gradient(ellipse at 30% 25%, #ffc8a4 6%, #ee9375 26%, #d57061 88%);
+  box-shadow: .19cqw .44cqw .66cqw #a9774657;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--tilt));
+}
+
+.breathing-apple i {
+  position: absolute;
+  inset: -19% 48% 83% 44%;
+  border-radius: 42%;
+  background: #a77656;
+  transform: rotate(18deg);
+}
+
+.breathing-apple i::before {
+  position: absolute;
+  inset: 0 -390% 41% 27%;
+  border-radius: 83% 7% 88% 8%;
+  background: #85ad6d;
+  transform: rotate(6deg);
+  content: '';
+}
+
+.breathing-cover-leaf { --lift: calc(-5cqw - var(--i) * .4cqw); --distance: calc(11cqw + var(--i) * 1.8cqw); }
+.is-acting .breathing-cover-leaf { animation: breathing-cover-leaf 2.7s calc(var(--i) * 76ms) ease-in-out both; }
+.is-finished .breathing-cover-leaf { opacity: 0; }
+.is-acting .breathing-apple { animation: breathing-apple 1.45s .72s ease-out both; }
+.is-finished .breathing-apple { opacity: 1; }
+
+@keyframes breathing-cover-leaf {
+  0% { transform: translate(-50%, -50%) rotate(var(--tilt)); opacity: 1; }
+  48% { transform: translate(calc(var(--distance) * .64), var(--lift)) rotate(calc(var(--tilt) + 130deg)); opacity: 1; }
+  100% { transform: translate(var(--distance), 3cqw) rotate(calc(var(--tilt) + 200deg)); opacity: 0; }
+}
+
+@keyframes breathing-apple {
+  from { opacity: 0; transform: translate(-50%, -46%) rotate(var(--tilt)) scale(.79); }
+  to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--tilt)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathing-scene *, .breathing-scene *::before, .breathing-scene *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .is-guiding .breathing-air { opacity: .82; }
+  .is-acting .breathing-flake { transform: translate(135%, 40%) rotate(calc(var(--tilt) + 55deg)); }
+  .is-acting .breathing-snowball { transform: translate(calc(-50% + var(--drift)), 15%) rotate(20deg); }
+  .breathing-scene--leaves.is-acting .breathing-tree-leaf { transform: translate(-15%, -50%) rotate(calc(var(--tilt) + 23deg)); }
+  .breathing-scene--autumn.is-acting .breathing-tree-leaf { transform: translate(var(--distance), 0) rotate(calc(var(--tilt) + 145deg)); top: var(--landing-top); }
+  .is-acting .breathing-butterfly { top: 43%; left: 71%; }
+  .is-acting .breathing-bubble { opacity: .55; transform: translate(var(--drift-x), var(--drift-y)) scale(.78); }
+  .is-acting .breathing-cover-leaf { opacity: 0; }
+  .is-acting .breathing-apple { opacity: 1; }
+}

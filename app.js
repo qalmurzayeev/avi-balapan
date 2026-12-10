@@ -1,5 +1,6 @@
 import { mountActivity } from './activities.js';
 import { createAudio } from './audio.js';
+import { mountBreathing } from './breathing.js';
 import { mountCharacter } from './character.js';
 import { exercises, greeting, modes, praise, repeatPrompt, sections } from './content.js';
 import { icon, illustration } from './icons.js';
@@ -151,6 +152,16 @@ function pageHeading(section, title = section.title) {
 function renderSection(section, variant) {
   main.innerHTML = `<div class="inside-page">${pageHeading(section)}<div id="activity"></div></div>`;
   const panel = document.querySelector('#activity');
+  if (section.id === 'breathing') {
+    cleanup = mountBreathing(panel, variant, {
+      speak: audio.speak,
+      stopSpeech: audio.stopSpeech,
+      setMusicQuiet: audio.setMusicQuiet,
+      award: (id, label) => award(id, label, section.id, { showToast: false }),
+      hasAward: (id) => earned.has(id),
+    });
+    return;
+  }
   const actions = {
     speak: audio.speak,
     award: (id, label) => award(id, label, section.id, { showToast: section.id !== 'words' }),

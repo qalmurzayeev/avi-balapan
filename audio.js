@@ -20,6 +20,7 @@ export function createAudio({ sound = true, music = false } = {}) {
   let effectBus;
   let tongueSound;
   let musicTimer;
+  let musicQuiet = false;
 
   function getEngine() {
     if (!AudioEngine) return null;
@@ -32,6 +33,15 @@ export function createAudio({ sound = true, music = false } = {}) {
     if (!musicBus) return;
     musicBus.gain.cancelScheduledValues(engine.currentTime);
     musicBus.gain.setTargetAtTime(volume, engine.currentTime, 0.08);
+  }
+
+  function updateMusicVolume() {
+    musicVolume(musicQuiet ? 0 : (finishSpeech ? 0.09 : 0.22));
+  }
+
+  function setMusicQuiet(quiet) {
+    musicQuiet = quiet;
+    updateMusicVolume();
   }
 
   function note(pitch, start, duration, level, destination) {
@@ -70,7 +80,7 @@ export function createAudio({ sound = true, music = false } = {}) {
     musicBus = engine.createGain();
     musicBus.gain.value = 0;
     musicBus.connect(engine.destination);
-    musicVolume(finishSpeech ? 0.09 : 0.22);
+    updateMusicVolume();
     scheduleMelody();
     musicTimer = window.setInterval(scheduleMelody, 7200);
   }
@@ -79,7 +89,7 @@ export function createAudio({ sound = true, music = false } = {}) {
     finishSpeech?.(false);
   }
 
-  function speak(text) {
+  function speak(text, { onPlaying } = {}) {
     stopSpeech();
     if (!sound || !text?.trim()) return Promise.resolve(false);
 
@@ -95,20 +105,22 @@ export function createAudio({ sound = true, music = false } = {}) {
         finishSpeech = undefined;
         speechCleanup?.();
         speechCleanup = undefined;
-        if (music) musicVolume(0.22);
+        updateMusicVolume();
         resolve(completed);
       };
       finishSpeech = finish;
-      if (music) musicVolume(0.09);
+      updateMusicVolume();
 
       if (key) {
         const ended = () => finish(true);
         const failed = () => finish(false);
         player.addEventListener('ended', ended);
         player.addEventListener('error', failed);
+        if (onPlaying) player.addEventListener('playing', onPlaying, { once: true });
         speechCleanup = () => {
           player.removeEventListener('ended', ended);
           player.removeEventListener('error', failed);
+          if (onPlaying) player.removeEventListener('playing', onPlaying);
           player.pause();
         };
         player.src = new URL(`./audio/${key}.mp3`, import.meta.url).href;
@@ -120,9 +132,11 @@ export function createAudio({ sound = true, music = false } = {}) {
       utterance.voice = voice;
       utterance.lang = voice.lang;
       utterance.rate = 0.88;
+      if (onPlaying) utterance.onstart = onPlaying;
       utterance.onend = () => finish(true);
       utterance.onerror = () => finish(false);
       speechCleanup = () => {
+        utterance.onstart = null;
         utterance.onend = null;
         utterance.onerror = null;
         synth.cancel();
@@ -191,5 +205,5 @@ export function createAudio({ sound = true, music = false } = {}) {
     window.addEventListener('keydown', restoreMusic, { once: true });
   }
 
-  return { speak, setSound, setMusic, stopSpeech, reward, tongueClick };
+  return { speak, setSound, setMusic, setMusicQuiet, stopSpeech, reward, tongueClick };
 }

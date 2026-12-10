@@ -248,110 +248,8 @@ function mountRounds(panel, id, { speak, award, effect, announce }) {
   return () => panel.removeEventListener('click', onClick);
 }
 
-function mountBreathing(panel, { speak, award, effect, announce }) {
-  const cycleCount = 3;
-  const inhaleTime = 2500;
-  const exhaleTime = 3500;
-  let phase = 'ready';
-  let cycle = 0;
-  let timer;
-  let starCount = 0;
-
-  function render() {
-    if (phase === 'finish') {
-      drawFinish(panel, `${cycleCount} / ${cycleCount} орындалды`, starCount);
-    } else {
-      const running = phase === 'in' || phase === 'out';
-      const name = {
-        ready: 'Гүлді иіске',
-        in: 'Жай дем ал',
-        out: 'Баяу дем шығар',
-        paused: 'Үзіліс',
-        done: 'Үш рет қайталадың!',
-      }[phase];
-      const line = {
-        ready: 'Мұрныңмен жай дем ал. Сосын аузыңмен баяу дем шығар.',
-        in: 'Мұрныңмен жай дем ал.',
-        out: 'Аузыңмен баяу дем шығар.',
-        paused: 'Дайын болғанда жаттығуды жалғастыр.',
-        done: 'Дайын болсаң, орындағаныңды белгіле.',
-      }[phase];
-      const controls = running
-        ? button('Үзіліс', 'pause', 'secondary')
-        : phase === 'done'
-          ? button('Мен орындадым', 'complete')
-          : button(phase === 'paused' ? 'Жалғастыру' : 'Бастау', 'start');
-
-      drawCard(panel, {
-        stage: `<div class="activity-breath activity-breath--${phase}" style="--inhale:${inhaleTime}ms;--exhale:${exhaleTime}ms" aria-hidden="true">
-          <div class="activity-breath-ring"></div><span>🌼</span>
-        </div>`,
-        count: `Қайталау ${Math.min(cycle + 1, cycleCount)} / ${cycleCount}`,
-        name,
-        line,
-        controls,
-        mood: 'breathing',
-      });
-    }
-  }
-
-  function setPhase(nextPhase) {
-    const hadControlFocus = panel.querySelector('.activity-controls')?.contains(document.activeElement);
-    phase = nextPhase;
-    render();
-    announce(panel.querySelector('.activity-heading').textContent);
-    if (hadControlFocus) panel.querySelector('.activity-controls button').focus();
-  }
-
-  function inhale() {
-    setPhase('in');
-    speak('Жай дем ал.');
-    timer = setTimeout(() => {
-      setPhase('out');
-      speak('Баяу дем шығар.');
-      timer = setTimeout(() => {
-        cycle += 1;
-        if (cycle < cycleCount) {
-          inhale();
-        } else {
-          setPhase('done');
-        }
-      }, exhaleTime);
-    }, inhaleTime);
-  }
-
-  function onClick(event) {
-    const trigger = event.target.closest('[data-activity-action]');
-    if (!trigger || !panel.contains(trigger)) return;
-
-    const action = trigger.dataset.activityAction;
-    if (action === 'start' && (phase === 'ready' || phase === 'paused')) {
-      inhale();
-    } else if (action === 'pause' && (phase === 'in' || phase === 'out')) {
-      clearTimeout(timer);
-      setPhase('paused');
-    } else if (action === 'complete' && phase === 'done') {
-      starCount = Number(Boolean(award('breathing:flower', 'Гүлді иіске')));
-      effect();
-      setPhase('finish');
-      speak(praise);
-    } else if (action === 'restart' && phase === 'finish') {
-      cycle = 0;
-      starCount = 0;
-      setPhase('ready');
-    }
-  }
-
-  render();
-  panel.addEventListener('click', onClick);
-  return () => {
-    clearTimeout(timer);
-    panel.removeEventListener('click', onClick);
-  };
-}
-
 export function mountActivity(container, id, { speak = noAction, award = noAction, effect = noAction } = {}) {
-  if (id !== 'breathing' && !Object.hasOwn(roundSets, id)) return noAction;
+  if (!Object.hasOwn(roundSets, id)) return noAction;
 
   const panel = document.createElement('div');
   const status = document.createElement('div');
@@ -360,5 +258,5 @@ export function mountActivity(container, id, { speak = noAction, award = noActio
   container.replaceChildren(panel, status);
 
   const actions = { speak, award, effect, announce: (message) => { status.textContent = message; } };
-  return id === 'breathing' ? mountBreathing(panel, actions) : mountRounds(panel, id, actions);
+  return mountRounds(panel, id, actions);
 }

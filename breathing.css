@@ -1,0 +1,167 @@
+.breathing {
+  --season-accent: #eaf5fc;
+  --season-edge: #cbe0ec;
+  --season-ink: #275d79;
+  padding-bottom: 4px;
+}
+
+.breathing[data-season='spring'] {
+  --season-accent: #eaf6ed;
+  --season-edge: #c9e4d1;
+  --season-ink: #2b6546;
+}
+
+.breathing[data-season='summer'] {
+  --season-accent: #fff5d9;
+  --season-edge: #eddfac;
+  --season-ink: #6f521d;
+}
+
+.breathing[data-season='autumn'] {
+  --season-accent: #fff0e2;
+  --season-edge: #eed8c1;
+  --season-ink: #884d31;
+}
+
+.breathing-seasons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 704px;
+}
+
+.breathing-season {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 58px;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--white);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.breathing-season-icon { font-size: 1.42rem; }
+.breathing-season--winter .breathing-season-icon { color: #24739d; }
+.breathing-season:hover { background: #f6fbf6; border-color: #badcc5; }
+.breathing-season[aria-pressed='true'] {
+  background: var(--season-accent);
+  border-color: var(--season-edge);
+  box-shadow: inset 0 -3px var(--season-edge);
+  color: var(--season-ink);
+}
+
+.breathing-tasks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 704px;
+  margin: 10px 0 18px;
+  padding: 5px;
+  border-radius: 17px;
+  background: #edf4eb;
+}
+
+.breathing-tasks button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 6px 11px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 850;
+  line-height: 1.18;
+}
+
+.breathing-tasks button:hover { color: var(--green-dark); background: #f8fcf8; }
+.breathing-tasks button[aria-pressed='true'] {
+  background: var(--white);
+  border-color: #d2e4d4;
+  color: var(--green-dark);
+}
+
+.breathing-tasks [data-task-mark]:empty { display: none; }
+.breathing-tasks [data-task-mark] .icon { width: 18px; height: 18px; color: var(--green); }
+
+.breathing-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid #d6e7db;
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.breathing-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  background: var(--season-accent);
+}
+
+.breathing-guide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(20px, 3.4vw, 42px);
+}
+
+.breathing-guide h2 { font-size: clamp(1.52rem, 3vw, 2.4rem); font-weight: 1000; line-height: 1.1; }
+.breathing-instruction { max-width: 37ch; margin-top: 10px; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.18rem); }
+
+.breathing-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content)) 49px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+  max-width: 100%;
+}
+
+.breathing-controls .button, .breathing-action { min-height: 49px; }
+.breathing-controls .button { padding-inline: 13px; }
+.breathing-controls .icon-button { width: 49px; height: 49px; background: #eef8ef; border-color: #d5e9d9; }
+.breathing-controls .icon-button:hover { background: #dff1e2; }
+.breathing-controls [aria-disabled='true'] { color: #205539; background: #e2f0e6; border-color: #cde3d4; box-shadow: none; cursor: default; translate: none; }
+
+.breathing-cue { color: var(--green-dark); font-weight: 900; }
+.breathing-cue:not(:empty) { margin-top: 15px; }
+.breathing-card[data-phase='finished'] .breathing-cue {
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--mint);
+}
+
+.breathing-action { margin-top: 7px; }
+.breathing-input { width: 100%; margin-top: 17px; padding-top: 11px; border-top: 1px solid #eaf0e7; }
+.breathing-mic { display: inline-flex; align-items: center; gap: 9px; min-height: 34px; color: var(--green-dark); font-weight: 850; cursor: pointer; }
+.breathing-mic input { width: 19px; height: 19px; margin: 0; accent-color: var(--green); cursor: pointer; }
+.breathing-input p { margin-top: 3px; color: var(--muted); font-size: .85rem; line-height: 1.4; }
+
+@media (max-width: 800px) {
+  .breathing-card { grid-template-columns: minmax(0, 1fr); }
+  .breathing-guide { padding: 20px; }
+}
+
+@media (max-width: 500px) {
+  .breathing-seasons { gap: 6px; }
+  .breathing-season { flex-direction: column; gap: 5px; min-height: 61px; padding: 6px 2px; border-radius: 12px; font-size: .88rem; }
+  .breathing-season-icon { font-size: 1.2rem; }
+  .breathing-tasks { gap: 4px; margin-bottom: 13px; }
+  .breathing-tasks button { font-size: .9rem; padding-inline: 5px; }
+  .breathing-card { border-radius: 19px; }
+  .breathing-guide { padding: 17px; }
+  .breathing-controls { gap: 6px; }
+  .breathing-controls .button { gap: 5px; padding-inline: 8px; font-size: .88rem; }
+  .breathing-controls .button .icon { width: 16px; height: 16px; }
+}

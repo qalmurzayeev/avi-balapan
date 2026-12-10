@@ -242,49 +242,6 @@
   cursor: default;
 }
 
-.activity-breath {
-  position: relative;
-  display: grid;
-  width: clamp(135px, 25vw, 198px);
-  aspect-ratio: 1;
-  place-items: center;
-}
-
-.activity-breath-ring {
-  position: absolute;
-  inset: 0;
-  border: 2px solid #80c7a4;
-  border-radius: 50%;
-  background: #c9eed6;
-  box-shadow: 0 0 0 12px #d9f3df;
-  transform: scale(.8);
-}
-
-.activity-breath span {
-  position: relative;
-  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
-  font-size: clamp(4rem, 10vw, 6rem);
-  line-height: 1;
-}
-
-.activity-breath--in .activity-breath-ring {
-  animation: activity-inhale var(--inhale) ease-out both;
-}
-
-.activity-breath--out .activity-breath-ring {
-  animation: activity-exhale var(--exhale) ease-out both;
-}
-
-@keyframes activity-inhale {
-  from { transform: scale(.8); }
-  to { transform: scale(1.1); }
-}
-
-@keyframes activity-exhale {
-  from { transform: scale(1.1); }
-  to { transform: scale(.8); }
-}
-
 @media (max-width: 700px) {
   .activity-card {
     grid-template-columns: minmax(0, 1fr);
@@ -301,14 +258,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .activity-breath-ring,
   .activity-button,
   .activity-choice {
     animation: none !important;
     transition: none;
-  }
-
-  .activity-breath--in .activity-breath-ring {
-    transform: scale(1.1);
   }
 }
